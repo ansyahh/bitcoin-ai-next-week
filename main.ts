@@ -14,7 +14,8 @@ const OUTPUT_DIR = "/output";
 const OUTPUT_FILE = `${OUTPUT_DIR}/entry.txt`;
 
 // The gate: /output/entry.txt must hold UTF-8 text of 1 to 280 characters,
-// not only whitespace, and the entry must be a single sentence.
+// not only whitespace, and the entry must be a single sentence that predicts
+// what Bitcoin and AI agents do next week — both subjects must be named.
 function checkPrediction(text: string): void {
   if (text.length < 1 || text.length > 280) {
     throw new Error(
@@ -31,6 +32,11 @@ function checkPrediction(text: string): void {
     throw new Error(
       `prediction must be one sentence, got ${sentences.length}`,
     );
+  }
+  for (const subject of ["Bitcoin", "AI agents"]) {
+    if (!text.includes(subject)) {
+      throw new Error(`prediction must name ${subject}`);
+    }
   }
 }
 

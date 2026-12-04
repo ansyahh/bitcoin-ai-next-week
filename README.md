@@ -19,8 +19,9 @@ sentence, one idea, and it names both Bitcoin and the AI agents.
 
 `main.ts` (Node 22) writes exactly that one sentence — and nothing else — to
 `/output/entry.txt`. It checks the sentence first (1–280 characters, a single
-sentence, not only whitespace), writes it, then reads the file back and
-refuses to finish unless the bytes match exactly.
+sentence, not only whitespace, and naming both Bitcoin and AI agents), writes
+it, then reads the file back and refuses to finish unless the bytes match
+exactly.
 
 ```sh
 node main.ts
